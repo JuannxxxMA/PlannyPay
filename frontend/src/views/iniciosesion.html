@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PlannyPay</title>
+
+        <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"> <!--Libreria de iconos-->
+
+        <link rel="stylesheet" href="../css/style.css">
+    </head>
+    <body>
+        <div class="container">
+
+            <div class= "encabezado"> <!--Lo que aparece al principio de la pagina-->
+            <!-- Titulo obvio xd -->
+             <img src="img/LogoPlannyPay.svg" alt="" class="logo-app">
+            <h1>Planny<span>Pay</span></h1> <!--etiqueta span sirve para aplicar estilos a un pedazo de texto sin romper el renglon-->
+            <p class="eslogan">Tu dinero, tu plan, tu futuro</p>
+
+            <h2>Iniciar sesión</h2>
+            <p>Bienvenido de nuevo 👋</p>
+
+            </div>
+
+            <div class="formulario"> <!--Aqui es donde el usuario pone sus datos-->
+                <!--Para el diseno profesional no se puede meter los iconos vectoriales directamente dentro del atributo
+                placeholder="" lo que se hace es poner el incono en su propia etiqueta <i> al lado del input y mantener ambos dentro de una caja 
+                contenerdora para poder alinearlos-->
+
+                <div class="grupo-input">
+
+                   <p>Correo electrónico</p>
+                   <div class="input-con-icono">
+                      <i class='bx bx-envelope'></i> <!--Este es el sobre o icono-->
+                      <input type="email" name="email" placeholder="ejemplo@correo.com"/>
+                   </div>
+                </div>
+
+              <div class="grupo-input">
+                  <p>Contraseña</p>
+                  <div class="input-con-icono">
+                      <i class='bx bx-lock-alt'></i> <!--Este es el candado icono-->
+                      <input type="password" name="password" placeholder="Contraseña"/>
+                      <i class='bx bx-show ojo-icono'></i> <!--Este es le ojo donde el usuario podra ver su contrasena-->
+                      
+                 </div>
+                 <!--El enlace va por fuera de la caja del icono pero dentro de grupo-input-->
+                 <a>¿Olvidaste tu Contraseña?</a>
+
+                </div>
+
+             <!--Inicio de sesion del usuario boton-->
+
+             <!-- Botón de inicio de sesión -->
+              <button type="submit" class="btn-principal">Iniciar sesión</button>
+            </div>
+
+            <div class="separador">
+                <p>o continúa con</p>
+            </div>
+            <!-- Botones de redes sociales -->
+
+            <div class="redes-sociales"> <!--Botones de las redes sociales-->
+
+            <button type="button" class="btn-apple">
+            <i class='bx bxl-apple'></i> <!--Logo de Apple--> 
+            Continuar con Apple
+            </button>
+
+            <button type="button" class="btn-google">
+                
+            <i class='bx bxl-google'></i> <!--logo de Google-->
+            Continuar con Google
+            
+            </div>
+
+            <!--Llevara a la pagia de crear cuenta-->
+            <p class="link-registro">
+                ¿No tienes una cuenta?<a href="registro.html">Regístrate</a>
+            </p>
+
+             <div class="decoracion-top1"></div>
+             <div class="decoracion-top2"></div>
+        </div>
+    </body>
+</html>

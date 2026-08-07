@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <!-- Libreria de iconos Boxicons-->
+     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+     
+     <!--Hoja de estilos-->
+     <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div class="container-dashboard">
+
+        <!--1, Sera el Header Superior-->
+        <header class="header-dashboard">
+            <button class="btn-icon">
+                <i class='bx bx-menu'></i>
+            </button>
+
+            <div class="logo-header">
+                <img src="../views/img/LogoPlannyPay.svg" alt="PlannyPay" class="logo-app"> 
+            </div>
+
+            <div class="usuario-header">
+                <button class="brn-icon btn-notificacion">
+                    <i class='bx bx-bell'></i>
+                    <span class="punto-notificacion"></span>
+                </button>
+                <div class="avatar-header">
+                    <!--Foto de perfil: por defecto cargamos un avatar generico
+                    pero el 'src' cambiara cuando el usuario elija su foto, esto despues sera funcion de JavaScript-->
+                    <img src="../views/img/avatar-default.png" alt="Foto de perfil" id="img-perfil-header"> <!--Este sera el icono del avatar la foto que el usuario decida poner-->
+                </div>
+            </div>
+        </header>
+
+        <!--Aqui irán todos los siguientes modulos(Saludo, Balance, Graficos y mas)-->
+    
+    
+      <!--", SECCION DE BIENVENIDA"-->
+      <div class="saludo-usuario">
+         <h2>¡Hola, Juan! 👋</h2>
+         <p>Aquí tienes el resumen de tus finanzas</p>
+      </div>
+
+       <!--3, TARJETA DE BALANCE TOTAL-->
+       <div class="tarjeta-balance">
+          <div class="balance-header">
+              <span>Balance total</span>
+              <button class="btn-ojito" id="btn-ocultar-saldo">
+                <i class='bx bx-show'></i>
+              </button>
+           </div>
+
+          <div class="monto-balance">
+               <h1 id="monto-saldo">$2.450.000</h1>
+          </div>
+
+          <div class=" indicador-balance">
+              <i class='bx bx-trending-up'></i>
+              <span>+12.5 vs. mes anterior</span>
+          </div>
+       </div>
+
+       <!--4, LAS MINI CAJAS CON LOS INGRESSO, GASTOS Y LOS AHORROS-->
+
+        <div class="contenedor-minicajas">
+
+         <!--La primera caja de gastos-->
+            <div class="minicaja">
+                <span class="titulo-caja">Ingresos</span>
+                <h3 class="monto-caja">$3.250.000</h3>
+                <div class="icono-caja icono-verde">
+                  <i class='bx bx-up-arrow-alt'></i>
+                </div>
+           </div> 
+
+            <!--Caja 2: Gastos-->
+           <div class="minicaja">
+               <span class="titulo-caja">Gastos</span>
+               <h3 class="monto-caja">$800.000</h3>
+               <div class="icono-caja icono-rojo">
+                   <i class='bx bx-down-arrow-alt'></i>
+               </div>
+           </div>
+
+          <!--Caja 3: ahorros-->
+          <div class="minicaja">
+              <span class="titulo-caja">Ahorros</span>
+              <h3 class="monto-caja">$1.200.000</h3>
+              <div class="icono-caja icono-verde-claro">
+                  <i class='bx bx-piggy-bank'></i>
+              </div>
+           </div>
+       </div>
+
+       <!--5, SECCION GASTOS POR CATEGORIA-->
+        <div class="tarjeta-categorias">
+            <div class="categorias-header">
+                <h3>Gastos por categoria</h3>
+                <a href="#" class="link-ver-mas">Ver más</a>
+            </div>
+        
+
+          <div class="categorias-body">
+              <!--Lado derecho: leyenda de categorias-->
+                <div class="grafico-dona-container">
+                    <div class="grafico-dona">
+                       <div class="dona-centro">
+                           <span class="monto-dona-total">$800.000</span>
+                           <span class="texto-dona-sub">Total</span>
+                       </div>
+                   </div>
+               </div>
+
+               <!--Lado derecho: Leyenda de categorias-->
+               <div class="lista-categorias">
+                  <div class="item-categoria">
+                       <div class="info-cat">
+                            <span class="dot-color dot-turquesa"></span>
+                            <span class="nombre-cat">Alimentacion</span>
+                       </div>
+                       <div class="cifras-cat">
+                           <span class="porcentaje-cat">40%</span>
+                           <span class="monto-cat">$320.000</span>
+                       </div>
+                  </div>
+
+                  <div class="item-categoria">
+                      <div class="info-cat">
+                           <span class="dot-color dot-azul"></span>
+                           <span class="nombre-cat">Transporte</span>
+                      </div>
+                      <div class="cifras-cat">
+                           <span class="porcentaje-cat">25%</span>
+                           <span class="monto-cat">$200.000</span>
+                      </div>
+                  </div>
+
+                  <div class="item-categoria">
+                      <div class="info-cat">
+                           <span class="dot-color dot-amarillo"></span>
+                           <span class="monto-cat">Servicios</span>
+                      </div>
+                      <div class="cifras-cat">
+                           <span class="porcentaje-cat">20$</span>
+                           <span class="monto-cat">%160.000</span>
+                      </div>
+                  </div>
+
+                  <div class="item-categoria">
+                      <div class="info-cat">
+                          <span class="dot-color dot-morado"></span>
+                          <span class="nombre-cat">Entretenimiento</span>
+                      </div>
+                      <div class="cifras-cat">
+                           <span class="porcentaje-cat">10%</span>
+                           <span class="monto-cat">$800.000</span>
+                      </div>
+                  </div>
+
+                  <div class="item-categoria">
+                       <div class="info-cat">
+                           <span class="dot-color dot-rosa"></span>
+                           <span class="nombre-cat">Otros</span>
+                       </div>
+                       <div class="cifras-cat">
+                        <span class="porcentaje-cat">5%</span>
+                        <span class="monto-cat">%40.000</span>
+                       </div>
+                  </div>
+               </div>
+           </div>
+       </div>
+    </div>
+
+    <!--6. ACCESOS RAPIDOS-->
+    <div class="seccion-accesos">
+        <h3>Acciones rápidas</h3>
+        <div class="grid-accesos">
+             
+            
+            <button class="btn-acceso">
+                <div class="icono-acceso icono-bg-verde">
+                    <i class='bx bx-plus-circle'></i>
+                </div>
+            </button>
+
+        </div>
+    </div>
+    
+</body>
+</html> 

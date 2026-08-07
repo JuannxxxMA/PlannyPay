@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creacion de la Cuenta</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"> <!--Libreria de iconos-->
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+        <div class="container">
+            
+            <!--Boton de regresar arriba-->
+            <a href="iniciosesion.html" class="btn-regresar">
+                <i class='bx bx-arrow-back'></i>
+            </a>
+
+            <div class= "encabezado"> <!--Icono circular de usuario con el simbolo + -->
+            
+             <div class="avatar-registro">
+                <i class='bx bx-user-plus'></i>
+             </div>
+
+             <h2>Crea tu cuenta</h2>
+             <p class="eslogan">Unete a PlannyPay y toma el control de tus finanzas.</p>
+            </div>
+
+            <div class="formulario"> <!--Aqui es donde el usuario pone sus datos-->
+                <!--Para el diseno profesional no se puede meter los iconos vectoriales directamente dentro del atributo
+                placeholder="" lo que se hace es poner el incono en su propia etiqueta <i> al lado del input y mantener ambos dentro de una caja 
+                contenerdora para poder alinearlos-->
+
+                <!--1, CAmpo: Nombre completo -->
+                <div class="grupo-input">
+
+                   <p>Nombre completo</p>
+                   <div class="input-con-icono">
+                      <i class='bx bx-user'></i> <!--Este es el usuario o icono-->
+                      <input type="text" name="Nombre" placeholder="ingresa tu nombre completo"/>
+                   </div>
+                </div>
+
+                <!--2, Campo: Correo electronico-->
+              <div class="grupo-input">
+                  <p>Correo electronico</p>
+                  <div class="input-con-icono">
+                      <i class='bx bx-envelope'></i> <!--Este es el icono de correo-->
+                      <input type="email" name="email" placeholder="ejemplo@correo.com"/>
+                  </div>
+              </div>
+
+              <!--3, Campo: contrasena -->
+
+              <div class="grupo-input">
+                <p>Contraseña</p>
+                <div class="input-con-icono">
+                    <i class='bx bx-lock-alt'></i>
+                    <input type="password" name="contrasena" placeholder="crea una contraseña"/>
+                    <i class='bx bx-show ojo-icono'></i> <!--Este es le ojo donde el usuario podra ver su contrasena-->
+                </div>
+              </div>
+
+              <!--4, Campo: Confirmar contrasena -->
+
+
+              <div class="grupo-input">
+                <p>Confirmar contraseña</p>
+                <div class="input-con-icono">
+                    <i class='bx bx-lock-alt'></i>
+                    <input type="password" name="confirmar_contrasena" placeholder="Confirmar contraseña"/>
+                    <i class='bx bx-show ojo-icono'></i> <!--Este es le ojo donde el usuario podra ver su contrasena-->
+                </div>
+              </div>
+
+              <!-- Caja de requerimientos de contraseña-->
+               <div class="caja-requisitos">
+                <div class="requisitos-titulo">
+                    <i class='bx bx-shield-alt-2'></i>
+                    <span>Tu contraseña debe contener</span>
+                </div>
+                <ul> <!--Esta etiqueta sirve para crear listas desordenadas, los navegadores muestran estos elementos con viñetas puntos, circulos etc-->
+                    <li><i class='bx bx-check-circle'></i> Al menos 8 caracteres</li>
+                    <li><i class='bx bx-check-circle'></i> Una letra mayúscula</li>
+                    <li><i class='bx bx-check-circle'></i> Un número  o símbolo</li>
+                </ul>
+               </div>
+
+             <!-- Botón de creacion -->
+              <button type="submit" class="btn-principal">Crear cuenta</button>
+            </div>
+
+            
+            <!--Enlace inferior-->
+            <p class="link-registro">
+                ¿Ya tienes cuenta?<a href="iniciosesion.html">iniciar sesión</a>
+            </p>
+
+            <!--Las manchas de fondo decorativas siguen aqui-->
+             <div class="decoracion-top1"></div>
+             <div class="decoracion-top2 mancha-registro"></div> <!--Se creo la macha-registro por que tapa las palabras del fnal entonces se editara solo esa-->
+
+        </div>
+
+    </body>
+</html>

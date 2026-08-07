@@ -1,0 +1,779 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /*Hace que el tamaño de mis cajas sean mas exactos*/
+}
+/*Escenario: Fondo y Centro*/
+body {
+    font-family: 'segoe UI', sans-serif; /*Todos en la web heredaran esta letra*/
+    background-color: #f4f6f8; /*Fondo general de al web*/
+    color: #1e293b; /*Color de texto base*/
+    display: flex; /*Convierte el body en un contenedor flexible*/
+    justify-content: center; /*Alinea la tarjeta horizontalmente al centro*/
+    align-items: center; /*Alinea la tarjeta verticamente al centro*/
+    min-height: 100vh; /*Obliga al body a medir el alto completo de la pantalla*/
+    margin: 0; /*Quita margenes por defecto del navegador*/
+    
+    /*Para la letra tipo*/
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+    /*min-height:100vh significa alto de pantalla, si se le pone 100vh, se le esta diciendo al navegador
+    . Mide exactamente el 100% de la pantalla del usuario, sin esto el fondo gris se cortaria
+    a la mitad si ahy poco contenido*/
+}
+
+a {
+    text-decoration: none; /*Le quita la linea azul azul subrayada a todos los enlaces de la web*/
+    color: #2ca5a5
+}
+
+/*Empiezo a definir el tamaño y la forma del escenario antes de empezar a acomodar a los actores dentro*/
+.container{
+    max-width: 400px; /*En pantallas grandes, se planta en 400px de ancho*/
+    background-color: white;/*Color de Fondo*/
+    padding: 40px 30px; /*40px de espacio arriba/abajo y 30px a los lados(colchon interno)*/
+    border-radius: 30px; /*Curva las esquinas de la tarjeta de forma pronunciadas*/
+    width: 100%; /*Se estira en pantallas pequenas de celular*/
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /*Crea esa sobra suave y moderna*/
+    text-align: center; /*Por defecto, alinea textos e imagenes al centro*/
+
+    /*Para los semi circulos de color acua en los bordes de la margen*/
+    position: relative; /*Obligatorio asi las figuras no se salen de la tarjeta*/
+    overflow: hidden; /*Corta cualquier parte de los circulos que sobresalga de la tarjeta*/
+
+}
+
+/*Ahora se haran los circulos de decoracion*/
+.decoracion-top1 {
+    position: absolute; /*Flota libremente sin respetar al texto*/
+    top: -20px; /*Se sale 20px hacia arriba de la tarjeta*/
+    right: -20px; /*Se sale 20px hacia la derecha*/
+    width: 100px; /*Ancho del circulo*/
+    height: 100px; /*Alto del circulo*/
+    background-color: #a2e0db; /*El color de acua suave*/
+    border-radius: 0% 100% 0% 100% / 0% 100% 0% 100%; /*convierte el circulo. para intentar lograr el efecto de agua
+    se intenta divinar los porcentajes a mano, se usa un truco avanzado de css llamado border radis de 8 valores */
+    opacity: 0.8; /*Lo hace un poco transparente*/
+
+    /*Se usa position: absolute; por que normalemente hyml empuja debajo de otr. al usar
+    absolute, el elemento flota en una capa superior y puedes ubicarlo con coordenadass
+    de mapa (top, bottom, left, rigth) sin que se muevan sus textos*/
+}
+
+.decoracion-top2 {
+    position: absolute;
+    bottom: -30px; /*Coordenada abajo, se estira un poco hacia afuera por el fondo*/
+    left: -20px; /*Se mueve hacia la esquina de la izquierda*/
+    width: 100px;
+    height: 100px;
+    background-color: #a2e0db;
+    border-radius: 0% 100% 0% 100% / 0% 100% 0% 100%; /*Se crea el circulo*/
+    opacity: 0.8;
+}
+
+/*El como funciona el box-shadow: 10px 30px rgba(0,0,0,0.05)
+El primer numero (0) es la sombra hacia los lados (horizontal)
+El segundo nummero (10px) empuja la sombra hacia abajo
+El tercero (30px) en la difuminacion(Si es borrosa o suave)
+rgba(0,0,0,0.05) significa color negro (0,0,0) con solo 5% de opacidad
+(0.05) por eso se ve tan elegante y no una mancha negra fea*/
+
+/*Componentes Especificos(Botones, Input, etc)
+Aqui los elementos pequenos e interactivos que viven dentro de tu contenedores
+El formulario, los inputs, el boton de enviar, los botones de redes sociales y sus efectos al pasar el mouse
+(:hover)*/
+.btn-principal {
+    background-color: #2ca5a5;
+    color: white;
+    /*.... otros estilos que se puedan agregar*/
+}
+
+.btn-principal:hover{
+    background-color: #238585; /*Este efecto itractivo va justo abajo de su boton*/
+}
+
+/*┌────────────────────────────────────────┐
+│  1. RESET GLOBAL (*)                   │ ← Resetea márgenes y paddings.
+├────────────────────────────────────────┤
+│  2. ESTILOS DE BODY                    │ ← Tipografía y fondo global.
+├────────────────────────────────────────┤
+│  3. ETIQUETAS BASE (a, h1, p)          │ ← Estilos básicos por defecto.
+├────────────────────────────────────────┤
+│  4. CONTENEDORES (.container)          │ ← La tarjeta y bloques grandes.
+├────────────────────────────────────────┤
+│  5. COMPONENTES (.btn, .input)         │ ← Botones, formularios y :hovers.
+└────────────────────────────────────────┘ ORDEN*/
+
+/*Inputs del formulario(CORREO Y CONTRASENA)*/
+
+.grupo-input {
+    margin-bottom: 20px; /*Separa el camp de correo del campo de contrasena*/
+    text-align: left; /*Alinea el laber y el input a la izquierda*/
+}
+
+.grupo-input p {
+    font-size: 13px; /*letra pequena para el titulo del campo de contrasena*/
+    font-weight: bold; /*letra negrita */
+    color: #1e293b; /*Gris oscuro profesional*/
+    margin-bottom: 6px;/*Espacio antes de la caja donde se escribe entre lo que se dice correo electronico y donde el usuario escribe*/
+    margin-top: 0;
+}
+
+.grupo-input input {
+    width: 100%; /*Ocupa todo el ancho disponible donde escribe el usuario*/
+    padding: 10px; /*Espacio interno para que el texto que escribas no este apretado*/
+    border: 1px solid #e2e8f0; /*Un borde gris muy sutil*/
+    border-radius: 5px; /*Esquinas redondeadas de la pagina*/
+    background-color: #fafafa; /*Fondo ligeramente gris para que contraste*/
+    font-size: 14px;
+    outline: none; /*Quita el borde azul feo que el navegador pone por defecto al hacer click*/
+    transition: 0.3s; /*Hace que cualquier cambio visual sea suave*/
+}
+
+/*Efecto que cuando el usuario hace click para escribir*/
+.grupo-input input:focus {
+    border-color: #2ca5a5; /*El borde se pinta de color de PlannnyPay*/
+    background-color: #ffffff; /*El fondo se vuelve blanco puro*/
+}
+
+/*Botton Principal de Iniciar sesion*/
+
+.btn-principal {
+    width: 100%;
+    background-color: #2ca5a5; /*El color aqua de PLannyPay*/
+    color: #ffffff; /*Texto Blanco*/
+    border: none; /*Quita el borde*/
+    padding: 14px; /*Lo hace alto y comodo para presionar con el dedo*/
+    border-radius: 12px; /*Redondea las esquinas*/
+    font-size: 16px;
+    font-weight: 600; /*Letra semi-negrita*/
+    cursor: pointer; /*Pone la manito al pasar el mouse por encima*/
+    transition: 0.2s; /*Suaviza la animacion de hover*/
+}
+
+/*Efecto al pasar el cursor*/
+.btn-principal:hover {
+    background-color: #238585; /*Se oscurese un poquito para dar feedback de click*/
+}
+
+/*Botones de Redes Sociales (Apple Y Google)*/
+
+.redes-sociales{
+    display: flex;
+    flex-direction: column; /*Pone un boton abajo del otro //No funciona */
+    gap: 12px; /*Separa los botones exactamente 12px//Creo que tampoco funciona*/
+    margin-top: 15px;
+    margin-bottom: 30px;
+}
+
+.btn-apple, .btn-google{
+    width: 100%;
+    background-color: #ffffff; /*Fondo blanco*/
+    border: 1px solid #e2e8f0; /*Borde Gris Clarito*/
+    color: #1e293b; /*Texto oscuro*/
+    padding: 14px; /*Alto de boton*/
+    border-radius: 12px; /*Redondeado identico a los inputs*/
+    font-size: 14px;
+    font-weight: 600; /*Letra semi gruesa*/
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/*Efecto hover para ambos botones*/
+.btn-apple:hover, .btn-google:hover {
+    background-color: #f8fafc; /*Se vuelve ligeramete grises al pasar el mouse */
+}
+
+/*Efecto de dos colores en el h1 de PlannyPay*/
+
+.encabezado h1 {
+    font-size: 28px;
+    color: #1e293b; /*Gris oscuro de PlannyPay*/
+    font-weight: 700; /*letra mas gruesa para el titulo*/
+    margin-bottom: 5px;
+}
+
+/*Se apunta solo el pedazo que se envolvio en el span*/
+
+.encabezado h1 span {
+    color: #2ca5a5; /*El color de PlannyPay*/
+}
+
+.encabezado p {
+    font-size: 13px;
+    color: #64748b; /*Gris suave*/
+    margin-bottom: 25px;
+}
+
+.encabezado h2 {
+    font-size: 16px; 
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 5px;
+}
+
+/*Enlace de Olvidaste tu contra?*/
+
+.grupo-input a {
+    display: block; /*Lo convierte en un bloque para poder mandarlo a la derecha*/
+    text-align: right; /*Se pone por completo a la derecha*/
+    color: #2ca5a5; /*color de plannypay*/
+    font-size: 13px; /*Letra mucho mas pequena*/
+    font-weight: 600; /*Un poco mas de grosor*/
+    margin-top: 8px; /*Separacin del cuadro de texto de arriba*/
+    cursor: pointer; 
+}
+.grupo-input a:hover {
+    text-decoration: underline; /*Se subraya al pasar el mouse por arriba*/
+}
+
+/*Linea separadora de la palabra o continua con*/
+/*la caja contendedora del texto*/
+.separador {
+    position: relative; /*Vuelve a esta caja el ancla para la linea*/
+    margin: 30px 0; /*Separa el bloque del formulario y de las redes sociales*/
+    text-align: center;
+}
+
+/*La linea gris del fondo*/
+.separador::before {
+    content: ""; /*Se le dice al navegador crea una caja vacia*/
+    position: absolute; /*permite flotar la linea detras del texto*/
+    top: 50%; /*La uvia exactamente a la mitad de la altura*/
+    left: 0; 
+    width: 100%; /*Hace qie la linea cruce de lado a lado toda la tarjeta*/
+    height: 1px; /*Grosor de la linea delgada*/
+    background-color: #e2e8f0; /*El color gris*/
+    z-index: 1; /*La manda al fondo*/
+}
+
+/*El texto o continua con*/
+.separador p {
+    position: relative; /*Lo sube de capa*/
+    z-index: 2; /*Lo pone por encima de la linea*/
+    background-color: #ffffff; /*Al poner fondo blanco, tapa la linea que pasa por dentras*/
+    display: inline-block; /*Hace que la caja blanca ocupe solo lo que mide el texto*/
+    padding: 0 15px; /*Le da aire a los lados para que la linea no toque las letras*/
+    color: #64748b; 
+    font-size: 14px;
+    margin: 0; /*Limpia mergenes anteriores*/
+}
+/*Color y diseno de los iconos y dentro del formulario de correo elec y contrasena*/
+input::placeholder {
+    color: #94a3b8; /*Color gris*/
+    font-size: 14px;
+    opacity: 0.9; 
+}
+
+/*Iconos de formulario*/
+.input-con-icono {
+    position: relative; /*funcion como un ancla para los iconos*/
+    width: 100%;
+}
+
+/*Estilo general para todos los iconos que van a la izquierda (Sobre y candado)*/
+.input-con-icono i {
+    position: absolute; 
+    top: 50%; 
+    transform: translateY(-50%); /*Truco matematico para centrar el icono perfectamente vertical*/
+    left: 15px; /*lo separa un poco del borde izquierdo*/
+    color: #94a3b8; /*El color gris azulado*/
+    font-size: 20px; /*Tamano ideal para que se vea nitido*/
+}
+
+/*El ojo de la contrasena va a la DERECHA, asi que cambiamos su coordenada*/
+.input-con-icono .ojo-icono {
+    left: auto; /*Apaga el aldo izquierdo*/
+    right: 15px; /*Lo empuja hacia el borde derecho*/
+    cursor: pointer; /*Lo empuja hacia el borde derecho*/
+}
+
+/*ajuste clave de mi input: 
+Como ahora hoy un icono a la izquierda, el texto que escribe el usuario 
+no puede empezar desde el borde. le damos mas espacio (padding-left)*/
+.grupo-input input {
+    width: 100%; 
+    padding: 14px 16px 14px 45px; /*Arriba, derecha, abajo, izquierda(45px para no pisar el icono)*/
+    border: 1px solid #e2e8f0; 
+    border-radius: 12px; /*Cambie a 12px para que sea identico el boton*/
+    background-color: #fafafa;
+    font-size: 14px; 
+    outline: none; 
+    transition: 0.3s;
+}
+
+/*Texto inferior de no tienes cuenta?*/
+.link-registro {
+    font-size: 14px; 
+    color: #64748b;
+    margin-top: 20px;
+}
+
+.link-registro a {
+    color:#2ca5a5;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.link-registro a:hover {
+    text-decoration: underline; /*Se subraya al pasar el mouse*/
+}
+
+/*Logo de PlannyPay alineacion y tamano*/
+.logo-app {
+    height: 48px; /*la altura*/
+    width: auto; /*Hace que el ancho se aclcula solo sin deformar el logo*/
+    display: block; /*Lo vuelve un bloque para poder centrarlo*/
+    margin: 0 auto 20px auto; /*Lo centra horizontalmente y le da espacio abajo*/
+}
+
+/*Para el eslogan*/
+.encabezado .eslogan {
+    font-size: 14px !important;
+    text-align: center !important;
+    color: #64748b !important;
+    text-align: center !important;
+    margin-bottom: 25px !important;
+    /*el !important es para obligar al navegador a ignorar cuqluier otra regla qiue intente meterle mano a el slogan*/
+}
+
+/*Logos de Apple y Google*/
+.redes-sociales button i {
+    font-size: 20px; /*Hace el logo mas visible y elegente*/
+    vertical-align: middle; /*lo alinea al centro vertical con el texto*/
+    margin-right: 10px; /*Lo separa del texto " continua con"*/
+}
+
+/*Para que google sea de su color original por que venia negro xd */
+.btn-google i {
+    /* Degradado de arriba a abajo con tu orden exacto: Rojo, Amarillo, Verde y Azul */
+    background: linear-gradient(to bottom, 
+        #EA4335 0%, #EA4335 28%, 
+        #FBBC05 28%, #FBBC05 55%, 
+        #34A853 55%, #34A853 80%, 
+        #4285F4 80%, #4285F4 100%
+    );
+    
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 22px;
+    display: inline-block; /* Asegura que el navegador calcule bien el alto del degradado */
+}
+
+
+/*ESTE DE AQUI PARA ABAJO ES DE LA PAGINA DE CREAR LA CUENTA DE PLANNYPAY */
+
+/*Boton de regresar*/
+.btn-regresar {
+    position: absolute;
+    top: 20px; /*Distancia desde el borde superior de la tarjeta */
+    left: 20px; /*Distancia desde el borde izquierdo de la tarjeta*/
+    font-size: 24px;
+    color: #1e293b;
+    text-decoration: none;
+    z-index: 10; /*Asegura que quede por encima y se le pueda dar click*/
+}
+
+/* Circulo del avatar de usuario con fondo turquesa suave*/
+.avatar-registro {
+    width: 80px; 
+    height: 80px;
+    background-color: #e0f2f1; /*Turquesa clarito*/
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px auto 20px auto; /*Se alinea para que quede esteticamente con la flecha de regresar */
+}
+
+.avatar-registro i {
+    font-size: 40px;
+    color: #2ca5a5; /*Turquesa principal de PlannyPay*/
+}
+
+/*Caja de requisitos de la contrasena*/
+.caja-requisitos {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px 0 25px 0;
+    text-align: left;
+}
+
+.requisitos-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #1e294b;
+    margin-bottom: 10px;
+}
+
+.requisitos-titulo i {
+    font-size: 18px;
+    color: #64748b;
+}
+
+.caja-requisitos ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.caja-requisitos ul li {
+    font-size: 13px;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.caja-requisitos ul li i {
+    color: #22c55e; /*verde para los checks de validacion*/
+    font-size: 16px;
+}
+
+/*Esta parte esta con el div del bug de la gota que tapa las letras*/
+.mancha-registro {
+    bottom: -45px !important; /*se empuja un poco mas abajo*/
+    left: -40px !important; /*Y un poco mas hacia la izquierda*/
+}
+
+/*===========================================
+ESTILOS PARA EL DASHBOARD - HEADER AVATAR PS 
+ =============*/
+
+ /*Contenedor especial para el dashboard permite crecer mas que el login*/
+ .container-dashboard {
+    max-width: 420px;
+    width: 100%;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    position: relative; 
+ }
+
+ /*Alineacion de 3 columnas para el Header: Menu | logo | notificion + perfil*/
+.header-dashboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+/*Botones con solo iconos (Sin fondo por defecto)*/
+.btn-icon:hover {
+    background-color: #f1f5f9;
+}
+
+/*Ajuste del logo en el header*/
+.header-dashboard .logo-app {
+    height: 32px; /*Un tamaño mas compacto para el header*/
+    margin: 0;
+}
+
+/*Posicionamiento para la campana de notificaciones con puntos rojos*/
+.btn-notificacion {
+    position: relative;
+}
+
+.punto-notificacion {
+    position: absolute; 
+    top: 6px;
+    right: 6px;
+    width: 8px; 
+    height: 8px;
+    background-color: #ef4444; /*Rojo de alerta*/
+    border-radius: 50%;
+    border: 2px solid #ffffff; /*Borde blnaco para separarlo del icono*/
+}
+
+/*Foto de perfil del usuario Se adaptara a cualquier imangen que este elija*/
+.avatar-header {
+    width: 40px;
+    height: 40px;
+    border-radius:50%;
+    overflow: hidden; /*Corta cualquier esquina sobrante*/
+    border: 2px solid #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f1f5f9;
+}
+
+.avatar-header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /*Mantiene la proporcion perfecta aunqur cambie la foto*/
+}
+
+/*SALUDO Y TARJTEA DE BALANCE*/
+
+.saludo-usuario {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.saludo-usuario h2 {
+    font-size: 22px;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.saludo-usuario p {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/*Tarjeta Turquesa Principal*/
+.tarjeta-balance {
+    background: linear-gradient(135deg, #2ca5a5 0%, #1f7a7a 100%);
+    border-radius: 20px;
+    padding: 22px;
+    color: #ffffff;
+    box-shadow: 0 10px 20px rgba(44, 165, 165, 0.25);
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.balance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.btn-ojito {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition:0.2s;
+}
+
+.btn-ojito:hover {
+    opacity: 1;
+}
+
+.monto-balance h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 10px 0;
+    letter-spacing: -0.5px;
+}
+
+.indicador-balance {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 4px 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+/*ESTILOS PARA LAS 3 MINICAJAS*/
+.contenedor-minicajas {
+    display: grid       ;
+    grid-template-columns: repeat(3, 1fr); /*# columnas de igual tamano*/
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.minicaja {
+    background-color: #ffffff;
+    border: 1px solid #f1f5f9;
+    border-radius: 16px;
+    padding: 14px 10px;
+    text-align: left;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.titulo-caja {
+    font-size: 14px;
+    color:#64748b;
+    font-weight: 500;
+}
+
+.monto-caja {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 6px 0 10px 0;
+}
+
+/*Circulos con los iconos de la parte inferior de la caja */
+.icono-caja {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+.icono-verde {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.icono-rojo {
+    background-color: #fee2e2;
+    color: #a31616;
+}
+
+.icono-verde-claro {
+    background-color: #e0f2fe;
+    color: #0284c7;
+}
+
+/*GASTOS POR CATEGORIA Y GRAFICO*/
+.tarjeta-categorias {
+    background-color: #ffffff;
+    border: 1px solid #f1f5f9;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    margin-bottom: 25px;
+}
+
+.categorias-header {
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.categorias-header h3 {
+    font-size: 12px;
+    font-weight: 700;
+    color:#0f172a;
+}
+
+.link-ver-mas {
+    font-size: 12px;
+    color: #2ca5a5;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.categorias-body {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/*Aqui va el GRAFICO de DONA*/
+.grafico-dona-container {
+    display: flex; 
+    justify-content: center;
+    align-items: center; 
+    flex: 1;
+}
+
+.grafico-dona {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    /*Gradiente conico n los colores e proporciones exactas (%acumulados)*/
+    background: conic-gradient(
+        #2ca5a5 0% 40%, /*Turquesa: Alimentacion(40%)*/
+        #3b82f6 40% 65%, /* Azul : Transporte (25%)*/
+        #f59e0b 65% 85%, /*Amarillo: Servicios(20%)*/
+        #a855f7 85% 95%, /* Morado: Entretenimiento (10%)*/
+        #ec4899 95% 100% /*Rosa: otros (5%)*/
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    position: relative;
+}
+
+/*Hueco central blanco que convierte el cirbulo en una dona*/
+.dona-centro {
+    width: 75px;
+    height: 75px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex; 
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+}
+
+.monto-dona-total {
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b7;
+}
+
+/*LEYENDA DE CATEGORIAS LADO DERECHO)*/
+.lista-categorias {
+    flex: 1.4;
+    display: flex; 
+    flex-direction: column;
+    gap: 8px;
+}
+
+.item-categoria {
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+}
+
+.info-cat {
+    display: flex;
+    align-items: center; 
+    gap: 6px;
+}
+
+.dot-color {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/*Collores de los nombres de gastos por categoria*/
+.dot-turquesa {background-color: #2ca5a5;}
+.dot-azul {background-color: #3b82f6;}
+.dot-amarillo {background-color: #f59e0b;}
+.dot-morado {background-color: #a855f7;}
+.dot-rosa {background-color: #ec4899;}
+
+.nombre-cat {
+    color: #334155;
+    font-weight: 500;
+}
+
+.cifras-cat {
+    display: flex; 
+    gap: 10px;
+}
+
+.porcentaje-cat {
+    color: #64748b;
+    font-weight: 500;
+    width: 25px; 
+    text-align: right; 
+}
+
+.monto-cat {
+    color: #64748b;
+    font-weight: 700;
+    width: 50px;
+    text-align: right;
+}
