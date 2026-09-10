@@ -481,6 +481,9 @@ ESTILOS PARA EL DASHBOARD - HEADER AVATAR PS
 /*Posicionamiento para la campana de notificaciones con puntos rojos*/
 .btn-notificacion {
     position: relative;
+    background: transparent;
+    border: none;
+    cursor: pointer;
 }
 
 .punto-notificacion {
@@ -494,17 +497,18 @@ ESTILOS PARA EL DASHBOARD - HEADER AVATAR PS
     border: 2px solid #ffffff; /*Borde blnaco para separarlo del icono*/
 }
 
+.usuario-header {
+    display: flex;
+    align-items: center;
+    gap: 12px; /*Controla la separacion de la campana de notificaciones de la foto del usuario*/
+}
+
 /*Foto de perfil del usuario Se adaptara a cualquier imangen que este elija*/
 .avatar-header {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius:50%;
     overflow: hidden; /*Corta cualquier esquina sobrante*/
-    border: 2px solid #e2e8f0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #f1f5f9;
 }
 
 .avatar-header img {
@@ -776,4 +780,99 @@ ESTILOS PARA EL DASHBOARD - HEADER AVATAR PS
     font-weight: 700;
     width: 50px;
     text-align: right;
+}
+
+/*=============ACCESOS RAPIDOS===============*/
+
+.seccion-accesos {
+    margin-bottom: 50px; /*Espacio para que no lo tape la barra iferior*/
+    text-align: left;
+}
+
+.seccion-accesos h3{
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+.grid-accesos {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);/*Los botones iguales lado a lado*/
+    gap: 8px;
+}
+
+.btn-acceso {
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    gap: 6px;
+    cursor: pointer;
+}
+
+
+.btn-acceso span {
+    font-size: 10px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.icono-acceso {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    transition: transform 0.2s;
+}
+
+.btn-acceso:hover .icono-acceso {
+    transform: translateY(-2px);
+}
+
+/*Colores de fondos para los accesos rapidos*/
+
+.bg-verde-pastel{background-color: #e6f7f0; color: #2ca5a5;}
+.bg-azul-pastel {background-color: #e0f2fe; color: #0284c7;}
+.bg-morado-pastel {background-color: #f3e8ff; color: #a855f7;}
+.bg-naranja-pastel {background-color: #ffedd5; color: #f97316;}
+.bg-gris-pastel {background-color: #f1f5f9; color: #64748b;}
+
+/*  BARRA DE NAVEGACION INFERIOR MOVIL  */
+
+.navegacion-inferior {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    border-top: 1px solid #f1f5f9;
+    padding: 10px 8px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.item-nav {
+    display: flex; 
+    flex-direction: column;
+    align-items: center; 
+    gap: 3px; 
+    text-decoration: none;
+    color: #94a3b8;
+    font-size: 9px;
+    font-weight:500;
+}
+
+.item-nav i {
+    font-size: 20px;
+}
+
+.item-nav.activo{
+    color: #2ca5a5; /*Color turquesa de PlannyPay para la opcion activa*/
+    font-weight: 700;;
 }

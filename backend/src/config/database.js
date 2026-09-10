@@ -17,4 +17,3 @@ async function connectDB() {
 
 //exportamos la función para que server.js pueda usarla 
 module.exports = connectDB;
-
