@@ -1,3 +1,12 @@
-https://github.com/JuannxxxMA/PlannyPay 
 
-El modulo esta dentro de la subcarpeta llamada /modulo-jsp /PlannyPay_JSP.
+EVIDENCIA: GA7-220501096-AA2-EV02 - Módulos de software codificados y probados
+PROYECTO: PlannyPay - Módulo Web JSP & Servlets
+APRENDIZ: Juan
+
+Enlace al Repositorio de GitHub:
+https://github.com/JuannxxxMA/PlannyPay.git
+
+Descripción técnica del módulo:
+Módulo web implementado con arquitectura Modelo-Vista-Controlador (MVC) utilizando
+tecnologías Java Servlets y JSP. Procesa el registro de ingresos/gastos y la consulta
+de estado a través de métodos HTTP POST y GET en la subcarpeta /PlannyPay_JSP.
