@@ -1,0 +1,33 @@
+EVIDENCIA: GA7-220501096-AA5-EV02 - TESTING DE API CON POSTMAN.
+Proyecto: PlannyPay
+Aprendiz: Juan Jose Cuaran Macias.
+
+LISTA DE ENDPOINTS DE LA API (https://localhost:3000)
+
+MÓDULO DE AUTENTICACIÓN
+
+1.Registro de Usuario 
+    -MétodoÑ POST
+    -Ruta: https:localhost:3000/api/auth/register
+    -Descripción: Registrar un nuevo usuario enviando objeto JSON con "usuario" y "contraseña"
+    -código exitosoÑ 201 Created
+
+2. Inicio de sesión - Login
+    -Metodo: POST 
+    -Ruta: http://localhost:3000/api/regiter 
+    -Descripción: Valida credenciales enviando objeto JSON con "ususario" y "Contrasseña"
+    -Codigo Exitoso: 200 Ok 
+
+MODULO DE TRASACCIONES / CONTROL DE GASTOS
+
+3. Obtener Transacciones
+    -metodo: GET 
+    -Ruta: https://localhost:3000/api/transacciones
+    -Descripción: Retornar la lista completa de transacciones registradas
+    -Código Exitoso: 200 OK 
+
+4. Crear Transacción
+    -Método: POST 
+    -Ruta: http://localhost:3000/api/transacciones
+    -Descripción: Crear un nuevo registro de ingreso o gasto
+    -Código Exitoso: 201 Created 

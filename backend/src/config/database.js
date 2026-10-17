@@ -1,19 +1,15 @@
 //Llamamos a la libreria de mongoose para la conexion de MongoDB
 const mongoose = require("mongoose");
 
-async function connectDB() {
-
-    await mongoose.connect(process.env.MONGODB_URI);
-
+const conectarBD = async () => {
     try {
-    //codigo que funcione
-    console.log("Se conecto con exito a MongoDB");
-} catch (error) {
-    //manejo de error
-    console.log("Error de conexión", error); 
-}
-
-}
-
+        //Conexion se realiza dentro del bloque try
+        const conexion = await mongoose.connect(process.env.MONGODB_URI); 
+        console.log(`Conexion exitosa a MongoDB Atlas: ${conexion.connection.host}`);
+    } catch (error) {
+        console.error(`Error de conexion a la base de datos: ${error.message}`);
+        process.exit(1); //Aqui se detiene la app si falla la conexion
+    }
+};
 //exportamos la función para que server.js pueda usarla 
-module.exports = connectDB;
+module.exports = conectarBD;

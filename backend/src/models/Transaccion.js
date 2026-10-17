@@ -1,13 +1,33 @@
 /*Aqui se le dira a MongoDB como deben guardarse los datos asi como la: Descripcion, monto, tipo de transaccion y la fecha*/
 
 // Se define la estructura de datos de MongoDB
-const mongoose = require(mongoose);
+const mongoose = require("mongoose");
 
-const TransaccionSchema = new mongoose.Schema({
-    desccripcion : {type: String, required: true},
-    monto: {type: Number, required: true},
-    tipo: {type: String, enum: ['Ingreso','Gasto'], require : true},
-    fecha: {type: Date, defauld: Date.now}
+const transaccionSchema = new mongoose.Schema({
+    concepto: {
+        type: String,
+        required: [true, 'El concepto es obligatorio'],
+        trim: true
+    }, 
+    monto: {
+        type: Number, 
+        required: [true, 'El monto es obligatorio']
+    },
+    tipo: {
+        type: String,
+        enum: ['Ingreso', 'gasto'],
+        required: [true, 'El tipo debe ser ingreso o gasto']
+    },
+    descripcion: {
+        type: String,
+        trim: true
+    },
+    fecha: {
+        type: Date,
+        default: Date.now
+    }
+}, {
+    timestamps: true
 });
 
-module.exports = mongoose.model('Transaccion', TransaccionSchema);
+module.exports = mongoose.model('Transaccion', transaccionSchema);

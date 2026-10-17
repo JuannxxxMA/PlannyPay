@@ -6,7 +6,7 @@ require("dotenv").config();
 const app = require("./src/app.js");
 
 //Se trae la funcion de conexion a mongoDb
-const connectDB = require("./src/config/database.js");
+const conectarBD = require("./src/config/database.js");
 
 //Aqui se define el puerto desde el .env  tambien se puede usar el localhost3000 por defecto
 const PORT = process.env.PORT || 3000;
@@ -17,11 +17,11 @@ const PORT = process.env.PORT || 3000;
 //Funcion para arrancar toda la aplicacion 
 async function startServer() {
   //Se conecta la base de datos 
-  await connectDB();
+  await conectarBD();
 
 //Encendemos el servidor Express
 app.listen(PORT, function () {
-  console.log('El servidor esta funcionando en http://localhost:${PORT}');
+  console.log(`El servidor esta funcionando en http://localhost:${PORT}`);
 });
 }
 
