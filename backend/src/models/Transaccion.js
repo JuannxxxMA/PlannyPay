@@ -4,6 +4,11 @@
 const mongoose = require("mongoose");
 
 const transaccionSchema = new mongoose.Schema({
+    usuario: {
+        type: String,
+        required: [true, 'El usuarioes obligatorio'],
+        trim: true
+    },
     concepto: {
         type: String,
         required: [true, 'El concepto es obligatorio'],

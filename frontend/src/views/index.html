@@ -5,11 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
 
+    <!--Libreria de GSAP para las animaciones FLIP-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+   <!-- <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/Flip.min.js"></script>
+
     <!-- Libreria de iconos Boxicons-->
      <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
      
      <!--Hoja de estilos-->
      <link rel="stylesheet" href="../css/style.css">
+
+     <!--Script principal que inicia los modales o el modalxd-->
+    <script>
+    // Objeto global para manejar el modal de forma sencilla y directa
+    window.modalApp = {
+        open: function(dialogId, event) {
+            const dialog = document.getElementById(dialogId);
+            if (dialog) {
+                dialog.showModal(); // Abre el modal nativo con su fondo oscuro
+            }
+        },
+        close: function(dialogId) {
+            const dialog = document.getElementById(dialogId);
+            if (dialog) {
+                dialog.close(); // Cierra el modal al hacer clic en la "X"
+            }
+        }
+    };
+</script>
+
+<!-- Script externo limpio -->
+    <script src="../js/modalManager.js"></script>
+
 </head>
 <body>
 
@@ -71,7 +100,7 @@
         <div class="contenedor-minicajas">
 
          <!--La primera caja de gastos-->
-            <div class="minicaja">
+            <div class="minicaja" onclick="modalManager.open('modal-ingresos', event)" style="cursor: pointer;">
                 <span class="titulo-caja">Ingresos</span>
                 <h3 class="monto-caja">$3.250.000</h3>
                 <div class="icono-caja icono-verde">
@@ -250,5 +279,68 @@
            </a>
       </nav>
     </div>
+
+    <!--MODAL analitico de ingresos-->
+    <dialog id="modal-ingresos" class="modal-analitico">
+
+        <!--Header del modal-->
+        <div class="modal-header">
+            <div class="modal-titulo-icon">
+                <i class='bx bx-trending-up'></i>
+                <h3>Desglose de Ingresos</h3>
+            </div>
+            <button class="btn-cerrar" onclick="window.modalApp.close('modal-ingresos')">
+                <i class='bx bx-x'></i>
+            </button>
+        </div>
+
+        <!--Tarjeta verde superior con Resumen y Barra de Progreso-->
+        <div class="resumen-verde-card">
+            <h2>$3.250.000</h2>
+            <p>Total Recibido Este Mes</p>
+
+            <span class="fuentes-label">Fuentes</span>
+            <div class="barra-progreso-multiuso">
+                <div class="progreso-segmento p-70"></div>
+                <div class="progreso-segmento p-20"></div>
+                <div class="progreso-segmento p-10"></div>
+            </div>
+            <div class="leyenda-porcentajes">
+                <span><i class="dot verde"></i> 70% Salario</span>
+                <span><i class="dot gris"></i> 20% Freelance</span>
+                <span><i class="dot oscuro"></i> 10% Otros</span>
+            </div>
+        </div>
+
+        <!--Lista de ingresos-->
+        <div class="lista-detalles-ingresos">
+            <div class="item-ingreso">
+                <div class="icono-item bg-verde-pastel"><i class='bx bx-plus'></i></div>
+                <div class="info-item">
+                    <h4>Nómina</h4>
+                </div>
+                <span class="monto-verde">+$2.450.000</span>
+            </div>
+
+            <div class="item-ingreso">
+                <div class="icono-item bg-verde-pastel"><i class='bx bx-plus'></i></div>
+                <div class="info-item">
+                    <h4>Juan Freelance</h4>
+                </div>
+                <span class="monto-verde">+$400.000</span>
+            </div>
+
+            <div class="item-ingreso">
+                <div class="icono-item bg-azul-pastel"><i class='bx bx-transfer'></i></div>
+                <div class="info-item">
+                    <h4>Transferencia-alt</h4>
+                </div>
+                <span class="monto-verde">+$150.000</span>
+            </div>
+        </div>
+
+        <!--Boton de cierre
+        <button class="btn-cerrar-inferior" onclick="window.modalApp.close('modal-ingresos')">Cerrar</button-->
+    </dialog>
 </body>
 </html> 

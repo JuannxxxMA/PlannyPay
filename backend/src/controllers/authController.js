@@ -1,12 +1,10 @@
+const bcrypt = require('bcryptjs');
 const Usuario = require('../models/Usuario');
 
-/*Registro de Usuario 
-Recibe: usuario y contraseña
-*/
 const registrarUsuario = async (req, res) => {
-    try{
-        const{ usuario, contrasena } = req.body;
-        //Validamos que se envien ambos campos 
+    try {
+        const { usuario, contrasena } = req.body;
+
         if (!usuario || !contrasena) {
             return res.status(400).json({
                 exito: false,
@@ -14,8 +12,7 @@ const registrarUsuario = async (req, res) => {
             });
         }
 
-        //Verifico si el usuario ya existe
-        const usuarioExistente = await Usuario.findOne({ usuario});
+        const usuarioExistente = await Usuario.findOne({ usuario });
         if (usuarioExistente) {
             return res.status(400).json({
                 exito: false,
@@ -23,8 +20,14 @@ const registrarUsuario = async (req, res) => {
             });
         }
 
-        //Se crea y guarda el nuevo usuario
-        const nuevoUsuario = new Usuario({ usuario, contrasena});
+        // Hashea la contraseña antes de guardarla en MongoDB
+        const salt = await bcrypt.genSalt(10);
+        const contrasenaHasheada = await bcrypt.hash(contrasena, salt);
+
+        const nuevoUsuario = new Usuario({
+            usuario,
+            contrasena: contrasenaHasheada
+        });
         await nuevoUsuario.save();
 
         return res.status(201).json({
@@ -38,17 +41,12 @@ const registrarUsuario = async (req, res) => {
             error: error.message
         });
     }
-}; 
-
-/*Inicio de Sesion - login
-Recibe: usuario y contrasena
-*/
+};
 
 const iniciarSesion = async (req, res) => {
-    try{
-        const{ usuario, contrasena } = req.body;
+    try {
+        const { usuario, contrasena } = req.body;
 
-        //Se valida que se enviaron las credenciales 
         if (!usuario || !contrasena) {
             return res.status(400).json({
                 exito: false,
@@ -56,21 +54,27 @@ const iniciarSesion = async (req, res) => {
             });
         }
 
-        //Aqui se buscara el usuario en la base de datos
-        const usuarioEncontrado = await Usuario.findOne({ usuario, contrasena});
-
-        //si no coincide el usuario o contraseña
+        const usuarioEncontrado = await Usuario.findOne({ usuario });
         if (!usuarioEncontrado) {
-            return res.status(401).json ({
+            return res.status(401).json({
                 exito: false,
                 mensaje: 'Error en la autenticación: Credenciales incorrectas'
             });
         }
-        
-        //Si la autenticacion es correcta
+
+        // Compara la contraseña ingresada con el hash almacenado
+        const coincide = await bcrypt.compare(contrasena, usuarioEncontrado.contrasena);
+        if (!coincide) {
+            return res.status(401).json({
+                exito: false,
+                mensaje: 'Error en la autenticación: Credenciales incorrectas'
+            });
+        }
+
         return res.status(200).json({
             exito: true,
-            mensaje: 'Autenticacion completa'
+            mensaje: 'Autenticación satisfactoria',
+            usuario: usuarioEncontrado.usuario
         });
     } catch (error) {
         return res.status(500).json({
@@ -79,7 +83,6 @@ const iniciarSesion = async (req, res) => {
             error: error.message
         });
     }
-
 };
 
 module.exports = {
