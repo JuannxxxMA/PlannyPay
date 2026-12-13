@@ -3,6 +3,7 @@
 //Llamamos a express osea que quiero usar una libreria en mi proyecto
 const express = require ("express");
 const cors = require(`cors`);
+const path = require("path");
 const transaccionesRoutes = require(`./routes/transaccionRoutes`);
 const authRoutes = require('./routes/authRoutes');
 
@@ -13,16 +14,28 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+const rutaFrontend = path.join(__dirname, "../../frontend");
+app.use(express.static(rutaFrontend));
 
 //Montaje de rutas para que Express reconozca las peticiones
 app.use('/api/transacciones', transaccionesRoutes);
 app.use('/api/auth', authRoutes); //Aqui se habilita el auth
 
 //Ruta de prueba inicio
-app.get(`/`, (req, res) => {
+app.get("/api/status", (req, res) => {
   res.send(`API REST de PlannyPay funcionando correctamente.`);
 });
 
+
+//ruta donde anre la interfaz de plannypay
+app.get("/", (req, res) => {
+  res.sendFile(path.join(rutaFrontend, "src/views/index.html"), (err) => {
+    if (err) {
+      console.error("Error al enviar index.html:", err);
+      res.status(err.status || 500).send("Error cargando index.html");
+    }
+  });
+});
 //Aqui otros archivos puede usar esta app, por eso la exportamos, para que otros archivos puedan usarla
 module.exports = app;
 
