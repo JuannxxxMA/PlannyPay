@@ -5,11 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
 
-    <!--Libreria de GSAP para las animaciones FLIP-->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
-   <!-- <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script> -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/Flip.min.js"></script>
+  <!-- Librería de GSAP y plugin Flip  -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/Flip.min.js"></script>
 
     <!-- Libreria de iconos Boxicons-->
      <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
@@ -20,24 +18,11 @@
      <!--Script principal que inicia los modales o el modalxd-->
     <script>
     // Objeto global para manejar el modal de forma sencilla y directa
-    window.modalApp = {
-        open: function(dialogId, event) {
-            const dialog = document.getElementById(dialogId);
-            if (dialog) {
-                dialog.showModal(); // Abre el modal nativo con su fondo oscuro
-            }
-        },
-        close: function(dialogId) {
-            const dialog = document.getElementById(dialogId);
-            if (dialog) {
-                dialog.close(); // Cierra el modal al hacer clic en la "X"
-            }
-        }
-    };
+    
 </script>
 
 <!-- Script externo limpio -->
-    <script src="../js/modalManager.js"></script>
+    <script src="../../js/modalManager.js"></script>
 
 </head>
 <body>
@@ -62,7 +47,10 @@
                 <div class="avatar-header">
                     <!--Foto de perfil: por defecto cargamos un avatar generico
                     pero el 'src' cambiara cuando el usuario elija su foto, esto despues sera funcion de JavaScript-->
-                    <img src="../views/img/avatar-default.png" alt="Foto de perfil" id="img-perfil-header"> <!--Este sera el icono del avatar la foto que el usuario decida poner-->
+                    <img src="./img/avatar-default.png"
+                     alt="Foto de perfil"
+                     id="img-perfil-header"
+                     onerror="this.onerror=null; this.src='./img/avatar-default.png'"> <!--Este sera el icono del avatar la foto que el usuario decida poner-->
                 </div>
             </div>
         </header>
@@ -100,7 +88,7 @@
         <div class="contenedor-minicajas">
 
          <!--La primera caja de gastos-->
-            <div class="minicaja" onclick="modalManager.open('modal-ingresos', event)" style="cursor: pointer;">
+            <div class="minicaja" onclick="window.modalApp.open('modal-ingresos', event)" style="cursor: pointer;">
                 <span class="titulo-caja">Ingresos</span>
                 <h3 class="monto-caja">$3.250.000</h3>
                 <div class="icono-caja icono-verde">
@@ -109,7 +97,7 @@
            </div> 
 
             <!--Caja 2: Gastos-->
-           <div class="minicaja">
+           <div class="minicaja" onclick="window.modalApp.open('modal-gastos', event)" style="cursor: pointer;">
                <span class="titulo-caja">Gastos</span>
                <h3 class="monto-caja">$800.000</h3>
                <div class="icono-caja icono-rojo">
@@ -118,7 +106,7 @@
            </div>
 
           <!--Caja 3: ahorros-->
-          <div class="minicaja">
+          <div class="minicaja" onclick="window.modalApp.open('modal-ahorros', event)" style="cursor: pointer;">
               <span class="titulo-caja">Ahorros</span>
               <h3 class="monto-caja">$1.200.000</h3>
               <div class="icono-caja icono-verde">
@@ -300,15 +288,17 @@
             <p>Total Recibido Este Mes</p>
 
             <span class="fuentes-label">Fuentes</span>
-            <div class="barra-progreso-multiuso">
-                <div class="progreso-segmento p-70"></div>
-                <div class="progreso-segmento p-20"></div>
-                <div class="progreso-segmento p-10"></div>
+
+            <div class="barra-progreso-multiuso" id="barra-ingresos">
+                <div class="progreso-segmento verde" id="seg-ing-1"></div>
+                <div class="progreso-segmento gris" id="seg-ing-2"></div>
+                <div class="progreso-segmento oscuro" id="seg-ing-3"></div>
             </div>
-            <div class="leyenda-porcentajes">
-                <span><i class="dot verde"></i> 70% Salario</span>
-                <span><i class="dot gris"></i> 20% Freelance</span>
-                <span><i class="dot oscuro"></i> 10% Otros</span>
+            <div class="leyenda-porcentajes" id="leyenda-ingresos">
+                <span><i class="dot verde"></i> <strong id="pct-ing-1">0%</strong> Salario</span>
+                <span><i class="dot gris"></i> <strong id="pct-ing-2">0%</strong> Freelance</span>
+                <span><i class="dot oscuro"></i> <strong id="pct-ing-3">0%</strong> Otros</span>
+
             </div>
         </div>
 
@@ -342,5 +332,138 @@
         <!--Boton de cierre
         <button class="btn-cerrar-inferior" onclick="window.modalApp.close('modal-ingresos')">Cerrar</button-->
     </dialog>
+    <!--MODAL analitico de gastos-->
+    <dialog id="modal-gastos" class="modal-analitico">
+
+        <!--Header del modal-->
+        <div class="modal-header">
+            <div class="modal-titulo-icon">
+                <i class='bx bx-trending-down'></i>
+                <h3>Desglose de Gastos</h3>
+            </div>
+            <button type="button" class="btn-cerrar" onclick="window.modalApp.close('modal-gastos')">
+                <i class='bx bx-x'></i>
+            </button>
+        </div>
+
+        <!--Tarjeta superior con Resumen y Barra de Progreso-->
+        <div class="resumen-verde-card">
+            <h2>$800.000</h2>
+            <p>Total Gastado Este Mes</p>
+
+            <span class="fuentes-label">Categorías</span>
+            <div class="barra-progreso-multiuso" id="barra-gastos">
+                <div class="progreso-segmento verde" id="seg-gas-1"></div>
+                <div class="progreso-segmento gris" id="seg-gas-2"></div>
+                <div class="progreso-segmento oscuro" id="seg-gas-3"></div>
+            </div>
+            <div class="leyenda-porcentajes" id="leyenda-gastos">
+                <span><i class="dot verde"></i> <strong id="pct-gas-1">0%</strong> Esenciales</span>
+                <span><i class="dot gris"></i> <strong id="pct-gas-2">0%</strong> Transporte</span>
+                <span><i class="dot oscuro"></i> <strong id="pct-gas-3">0%</strong> Otros</span>
+            </div>
+        </div>
+
+        <!--Lista de gastos-->
+        <div class="lista-detalles-ingresos">
+            <div class="item-ingreso">
+                <div class="icono-item bg-verde-pastel"><i class='bx bx-minus'></i></div>
+                <div class="info-item">
+                    <h4>Mercado y comida</h4>
+                </div>
+                <span class="monto-verde">-$560.000</span>
+            </div>
+
+            <div class="item-ingreso">
+                <div class="icono-item bg-azul-pastel"><i class='bx bx-bus'></i></div>
+                <div class="info-item">
+                    <h4>Transporte</h4>
+                </div>
+                <span class="monto-verde">-$160.000</span>
+            </div>
+
+            <div class="item-ingreso">
+                <div class="icono-item bg-verde-pastel"><i class='bx bx-shopping-bag'></i></div>
+                <div class="info-item">
+                    <h4>Varios</h4>
+                </div>
+                <span class="monto-verde">-$80.000</span>
+            </div>
+        </div>
+
+    </dialog>
+
+    <!--MODAL analitico de ahorros-->
+    <dialog id="modal-ahorros" class="modal-analitico">
+
+        <!--Header del modal-->
+        <div class="modal-header">
+            <div class="modal-titulo-icon">
+                <i class='bx bx-wallet-alt'></i>
+                <h3>Desglose de Ahorros</h3>
+            </div>
+            <button type="button" class="btn-cerrar" onclick="window.modalApp.close('modal-ahorros')">
+                <i class='bx bx-x'></i>
+            </button>
+        </div>
+
+        <!--Tarjeta superior con Resumen y Barra de Progreso-->
+        <div class="resumen-verde-card">
+            <h2>$1.200.000</h2>
+            <p>Total Ahorrado Este Mes</p>
+
+            <span class="fuentes-label">Metas</span>
+            <div class="barra-progreso-multiuso" id="barra-ahorros">
+                <div class="progreso-segmento verde" id="seg-aho-1"></div>
+                <div class="progreso-segmento gris" id="seg-aho-2"></div>
+                <div class="progreso-segmento oscuro" id="seg-aho-3"></div>
+            </div>
+            <div class="leyenda-porcentajes" id="leyenda-ahorros">
+                <span><i class="dot verde"></i> <strong id="pct-aho-1">0%</strong> Fondo</span>
+                <span><i class="dot gris"></i> <strong id="pct-aho-2">0%</strong> Meta corta</span>
+                <span><i class="dot oscuro"></i> <strong id="pct-aho-3">0%</strong> Reserva</span>
+            </div>
+        </div>
+
+        <!--Lista de ahorros-->
+        <div class="lista-detalles-ingresos">
+            <div class="item-ingreso">
+                <div class="icono-item bg-verde-pastel"><i class='bx bx-piggy-bank'></i></div>
+                <div class="info-item">
+                    <h4>Fondo de emergencia</h4>
+                </div>
+                <span class="monto-verde">+$840.000</span>
+            </div>
+
+            <div class="item-ingreso">
+                <div class="icono-item bg-azul-pastel"><i class='bx bx-target-lock'></i></div>
+                <div class="info-item">
+                    <h4>Meta personal</h4>
+                </div>
+                <span class="monto-verde">+$240.000</span>
+            </div>
+
+            <div class="item-ingreso">
+                <div class="icono-item bg-verde-pastel"><i class='bx bx-coin-stack'></i></div>
+                <div class="info-item">
+                    <h4>Aporte extra</h4>
+                </div>
+                <span class="monto-verde">+$120.000</span>
+            </div>
+        </div>
+
+    </dialog>
+
+    <script src="../../js/modal-ingresos.js"></script>
+    
+     <script>
+                    function aplicarAvatarDeCuenta(user) {
+                        const avatarImg = document.getElementById("img-perfil-header"); 
+                        if (!avatarImg) return;
+
+                        const fotoGmail = user?.photoURL || user?.picture;
+                        avatarImg.src = fotoGmail || "./img/avatar-default.png";
+                    }
+                </script> <!--Para la foto de perfil-->
 </body>
 </html> 
