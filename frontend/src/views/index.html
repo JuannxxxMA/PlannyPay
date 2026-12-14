@@ -36,7 +36,7 @@
             </button>
 
             <div class="logo-header">
-                <img src="./img/views/img/LogoPlannyPay.svg" alt="PlannyPay" class="logo-app"> 
+                <img src="./img/LogoPlannyPay.svg" alt="PlannyPay" class="logo-app"> 
             </div>
 
             <div class="usuario-header">
@@ -454,16 +454,27 @@
 
     </dialog>
 
-    <script src="../../js/modal-ingresos.js"></script>
-    
-     <script>
-                    function aplicarAvatarDeCuenta(user) {
-                        const avatarImg = document.getElementById("img-perfil-header"); 
-                        if (!avatarImg) return;
+    <script src="../../js/modal-ingresos.js">
 
-                        const fotoGmail = user?.photoURL || user?.picture;
-                        avatarImg.src = fotoGmail || "../img/avatar-default.png";
+    </script>
+    
+        <script>
+            function aplicarAvatarDeCuenta(user) {
+                const avatarImg = document.getElementById("img-perfil-header"); 
+                     if (!avatarImg) return;
+
+                     const fotoGmail = user?.photoURL || user?.picture;
+                     avatarImg.src = fotoGmail || "../img/avatar-default.png";
                     }
-                </script> <!--Para la foto de perfil-->
+        </script> <!--Para la foto de perfil-->
+  <script type="module">
+    import { PrettyModal } from "../../../frontend/js/PrettyModal.js";
+
+    const prettyModal = new PrettyModal();
+    window.prettyModal = prettyModal;
+    window.modalApp = prettyModal;
+  </script>
+    
+
 </body>
-</html> 
+</html>
